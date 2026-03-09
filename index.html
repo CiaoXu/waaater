@@ -3,57 +3,96 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>飲水小助手 Pro+ UI</title>
+    <title>waaater小幫手 Pro+</title>
     <style>
         :root {
-            --bg-color: #FDFBF0; /* 參考照片奶油色背景 */
+            --bg-color: #FDFBF0; /* 參考照片背景色 */
             --deep-blue: #2196F3;
+            --light-blue: #B3E5FC;
             --text-dark: #333333;
             --text-light: #666666;
             --card-white: #FFFFFF;
-            --standard-font-size: 16px;
+            --standard-font-size: 16px; /* 統一字體大小 */
 
-            /* 定義紀錄卡片的三種循環顏色 */
+            /* 紀錄卡片三色循環顏色 */
             --log-blue: #B3E5FC;
             --log-yellow: #FFF9C4;
             --log-teal: #B2DFDB;
         }
 
         body {
-            font-family: 'SF Pro Display', sans-serif;
+            font-family: 'SF Pro Display', -apple-system, sans-serif;
             display: flex;
             justify-content: center;
-            padding-top: 30px;
             background-color: var(--bg-color);
             margin: 0;
+            overflow-x: hidden;
         }
 
         .card {
             background: var(--card-white);
-            padding: 30px;
-            border-radius: 40px; /* 大圓角 */
-            box-shadow: 0 15px 40px rgba(0,0,0,0.05);
+            padding: 25px;
+            border-radius: 40px; /* 大圓角設計 */
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
             text-align: center;
-            width: 380px;
+            width: 340px;
+            margin-top: 20px;
             position: relative;
         }
 
-        .app-name, h2, .settings-text, .unit-display, input, .submit-btn, .reset-btn, .log-item {
+        /* 文字大小統一化（除了中央大數字） */
+        .app-name, h2, .unit-display, input, .submit-btn, .log-item, .log-title, .goal-settings, .reset-btn {
             font-size: var(--standard-font-size) !important;
         }
 
-        h2 { color: var(--text-dark); margin-bottom: 20px; font-weight: 700; }
+        /* 右上角重設按鈕樣式 */
+        .reset-btn {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            background: none;
+            border: none;
+            color: #CCC;
+            cursor: pointer;
+            padding: 5px;
+            transition: color 0.2s;
+        }
+        .reset-btn:hover { color: #888; }
 
+        /* 目標設定區域 */
+        .goal-settings {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            background: rgba(240, 240, 240, 0.4);
+            padding: 10px;
+            border-radius: 20px;
+            margin: 15px 0 20px 0;
+            color: var(--text-light);
+        }
+        .goal-settings input {
+            width: 70px;
+            padding: 5px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            text-align: center;
+            background: white;
+        }
+
+        h2 { color: var(--text-dark); margin-bottom: 5px; font-weight: 700; }
+
+        /* 藍色漸變進度條 */
         .progress-container {
             background-color: rgba(230, 230, 230, 0.6);
             border-radius: 30px;
-            height: 30px;
+            height: 28px;
             width: 100%;
-            margin-bottom: 25px;
+            margin-bottom: 20px;
             overflow: hidden;
         }
         .progress-bar {
-            background: linear-gradient(90deg, #2196F3, #B3E5FC); /* 藍色漸變進度條 */
+            background: linear-gradient(90deg, var(--deep-blue), var(--light-blue));
             height: 100%;
             width: 0%;
             transition: width 0.7s cubic-bezier(0.19, 1, 0.22, 1);
@@ -63,69 +102,68 @@
             display: flex;
             justify-content: center;
             align-items: baseline;
-            gap: 10px;
-            margin-bottom: 25px;
+            gap: 8px;
+            margin-bottom: 20px;
         }
         .total-number-display { font-size: 3.5em; font-weight: 800; color: var(--text-dark); }
 
         .input-group {
             background-color: #F8F9FA;
-            padding: 15px;
-            border-radius: 25px;
+            padding: 12px;
+            border-radius: 20px;
             display: flex;
-            gap: 10px;
-            margin-bottom: 30px;
+            gap: 8px;
+            margin-bottom: 25px;
         }
         input[type="number"] {
             flex: 1;
-            padding: 12px;
+            padding: 10px;
             border: 2px solid #EEE;
-            border-radius: 15px;
+            border-radius: 12px;
             outline: none;
         }
         .submit-btn {
             background-color: var(--deep-blue);
             color: white;
             border: none;
-            padding: 10px 20px;
-            border-radius: 15px;
+            padding: 8px 18px;
+            border-radius: 12px;
             cursor: pointer;
+            font-weight: 600;
         }
 
-        .log-section {
-            text-align: left;
-            margin-top: 20px;
-        }
-        .log-title { font-weight: 700; margin-bottom: 15px; color: var(--text-dark); }
-        .log-list { max-height: 250px; overflow-y: auto; }
+        /* 紀錄清單設計 */
+        .log-section { text-align: left; }
+        .log-title { font-weight: 700; margin-bottom: 12px; color: var(--text-dark); }
+        .log-list { max-height: 230px; overflow-y: auto; padding-right: 5px; }
         
-        /* 紀錄卡片基礎樣式 */
         .log-item {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 15px 20px;
-            border-radius: 20px; /* 大圓角 */
-            margin-bottom: 10px;
+            padding: 12px 18px;
+            border-radius: 18px;
+            margin-bottom: 8px;
             color: var(--text-dark);
-            transition: background-color 0.3s ease;
         }
-        .log-time { color: var(--text-light); font-size: 0.9em; }
-        .log-amount { font-weight: 700; }
 
-        /* 三種顏色循環的 CSS Class */
+        /* 三色循環背景 */
         .log-blue { background-color: var(--log-blue); }
         .log-yellow { background-color: var(--log-yellow); }
         .log-teal { background-color: var(--log-teal); }
-
-        .reset-btn { background: none; border: none; color: #CCC; position: absolute; top: 20px; right: 20px; cursor: pointer; }
     </style>
 </head>
 <body>
 
 <div class="card">
     <button class="reset-btn" onclick="resetData()">重設</button>
-    <h2>💧 今日進度</h2>
+
+    <h2>💧💧 飲水紀錄 💧💧</h2>
+
+    <div class="goal-settings">
+        目標：
+        <input type="number" id="goalInput" value="2000" onchange="updateGoal()"> ml
+    </div>
     
     <div class="progress-container">
         <div id="progressBar" class="progress-bar"></div>
@@ -137,35 +175,35 @@
     </div>
 
     <div class="input-group">
-        <input type="number" id="waterInput" placeholder="輸入這次喝了多少 (ml)">
+        <input type="number" id="waterInput" placeholder="輸入 ml">
         <button class="submit-btn" onclick="addWater()">記錄</button>
     </div>
 
     <div class="log-section">
         <div class="log-title">最近記錄</div>
-        <div id="logList" class="log-list">
-            </div>
+        <div id="logList" class="log-list"></div>
     </div>
 </div>
 
 <script>
-// 1. 設定啟動時的視窗大小 (寬度, 高度)
-// 參考 Line 比例，設定為寬 400 像素、高 650 像素
-window.resizeTo(600, 630);
+    // 設定捷徑開啟時的視窗比例
+    window.resizeTo(400, 720);
 
-// 2. 為了確保在視窗化模式下生效，我們可以加入一段監聽
-window.onload = function() {
-    // 再次強制校準大小
-    window.resizeTo(600, 630);
-};
-    let dailyGoal = parseInt(localStorage.getItem('dailyGoal')) || 2000;
-    let totalWater = parseInt(localStorage.getItem('totalWater')) || 0;
-    let waterLogs = JSON.parse(localStorage.getItem('waterLogs')) || [];
+    let dailyGoal = 2000;
+    let totalWater = 0;
+    let waterLogs = [];
 
-    // 定義顏色類別陣列 (藍、黃、藍綠)
     const colorCycle = ['log-blue', 'log-yellow', 'log-teal'];
 
-    updateUI();
+    // 自由設定目標的邏輯
+    function updateGoal() {
+        const val = parseInt(document.getElementById('goalInput').value);
+        if (val > 0) {
+            dailyGoal = val;
+            document.getElementById('currentGoalDisplay').innerText = dailyGoal;
+            updateUI();
+        }
+    }
 
     function addWater() {
         const input = document.getElementById('waterInput');
@@ -175,47 +213,35 @@ window.onload = function() {
         const now = new Date();
         const timeStr = `${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}`;
         
-        const newLog = { amount, time: timeStr };
-        waterLogs.unshift(newLog); // 加在最前面
+        waterLogs.unshift({ amount, time: timeStr });
         if (waterLogs.length > 20) waterLogs.pop();
 
         totalWater += amount;
-        
-        localStorage.setItem('totalWater', totalWater);
-        localStorage.setItem('waterLogs', JSON.stringify(waterLogs));
-        
         updateUI();
         input.value = '';
     }
 
     function updateUI() {
         document.getElementById('total').innerText = totalWater;
-        document.getElementById('currentGoalDisplay').innerText = dailyGoal;
-        
         let percentage = (totalWater / dailyGoal) * 100;
         document.getElementById('progressBar').style.width = Math.min(percentage, 100) + "%";
 
-        // 更新列表，利用陣列索引來循環分配顏色
         const listContainer = document.getElementById('logList');
         listContainer.innerHTML = waterLogs.map((log, index) => {
-            // 最新的紀錄 (index=0) 使用當前陣列長度的餘數，
-            // 讓顏色隨著紀錄增加而循環：陣列[0] -> 藍色, 陣列[1] -> 黃色, ...
-            const colorClass = colorCycle[index % 3]; 
+            const colorClass = colorCycle[index % 3]; // 三色循環邏輯
             return `
                 <div class="log-item ${colorClass}">
-                    <span class="log-time">🕒 ${log.time}</span>
-                    <span class="log-amount">+ ${log.amount} ml</span>
+                    <span>🕒 ${log.time}</span>
+                    <span style="font-weight:700">+ ${log.amount} ml</span>
                 </div>
             `;
         }).join('');
     }
 
     function resetData() {
-        if (confirm("確定歸零嗎？")) {
+        if (confirm("確定要重設今天的紀錄嗎？")) {
             totalWater = 0;
             waterLogs = [];
-            localStorage.setItem('totalWater', 0);
-            localStorage.setItem('waterLogs', JSON.stringify([]));
             updateUI();
         }
     }
