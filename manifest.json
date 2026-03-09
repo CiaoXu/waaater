@@ -1,0 +1,15 @@
+{
+  "name": "飲水小助手 Pro+",
+  "short_name": "飲水助手",
+  "start_url": "water.html",
+  "display": "standalone",
+  "background_color": "#FDFBF0",
+  "theme_color": "#2196F3",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/3105/3105807.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
